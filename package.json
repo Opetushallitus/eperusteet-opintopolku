@@ -64,9 +64,11 @@
     "node": "^24"
   },
   "//": {
+    "parse5": "CVE-2026-133245; transitive from @unhead/vue",
     "qs": "CVE-2026-110816; transitive from url dependency."
   },
   "resolutions": {
+    "parse5": "8.1.1",
     "qs": "6.17.1"
   },
   "packageManager": "yarn@4.13.0",
