@@ -14,6 +14,7 @@ export function uusiJulkinenToteutus(hasToteutus: HasKoulutustyyppiToteutus) {
         && hasToteutus.koulutustyyppi !== Koulutustyyppi.lukiovalmistavakoulutus)
         || hasToteutus.toteutus === KoulutustyyppiToteutus.lops2019.valueOf()
         || hasToteutus.toteutus === KoulutustyyppiToteutus.tpo.valueOf()
+        || hasToteutus.toteutus === KoulutustyyppiToteutus.tpo2026.valueOf()
         || hasToteutus.toteutus === KoulutustyyppiToteutus.perusopetus.valueOf()
         || hasToteutus.toteutus === KoulutustyyppiToteutus.vst.valueOf()
         || hasToteutus.toteutus === KoulutustyyppiToteutus.aipe.valueOf()
