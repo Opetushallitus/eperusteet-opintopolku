@@ -1,9 +1,5 @@
 import _ from 'lodash';
 
-/**
- * Taiteen perusopetuksen opetussuunnitelman taiteenalarakenteen (tpo.sisalto) solmu. Solmulla on tyypin mukainen
- * sisältö (taiteenala, vaihe, opintokokonaisuus tai tekstikappale) ja lapset perusteen järjestyksessä.
- */
 export interface TpoSolmu {
   id: number;
   tyyppi: 'JUURI' | 'TAITEENALA' | 'TAITEENALAN_VAIHE' | 'TEKSTIKAPPALE' | 'TAITEEN_OPINTOKOKONAISUUS';
