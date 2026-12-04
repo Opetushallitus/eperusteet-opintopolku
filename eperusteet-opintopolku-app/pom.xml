@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.1.2</version>
 		<relativePath/>
 	</parent>
 
@@ -13,13 +13,8 @@
     <name>eperusteet-opintopolku-app</name>
 	<version>3.0.0</version>
 
-  <properties>
+    <properties>
 		<java.version>21</java.version>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.build.fileEncoding>UTF-8</project.build.fileEncoding>
-		<jackson-bom.version>3.1.6</jackson-bom.version>
-		<jackson-2-bom.version>2.21.6</jackson-2-bom.version>
-    <tomcat.version>11.0.25</tomcat.version>
 	</properties>
 
 	<licenses>
@@ -73,7 +68,7 @@
 					<configuration>
 					  <rules>
 						<requireMavenVersion>
-						  <version>[3.1.0,)</version>
+						  <version>[3.6.3,)</version>
 						</requireMavenVersion>
 						<requireJavaVersion>
 						  <version>21</version>
