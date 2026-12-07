@@ -29,7 +29,10 @@
       class="col-span-12 mb-5"
       :show-header="false"
     >
-      <span v-html="$kaanna(tutkinnonosa.kuvaus)" />
+      <ep-content-viewer
+        :value="$kaanna(tutkinnonosa.kuvaus)"
+        :kuvat="kuvat"
+      />
     </ep-form-content>
 
     <ep-form-content
@@ -129,6 +132,8 @@
 import { computed } from 'vue';
 import { $kaanna } from '@shared/utils/globals';
 import EpFormContent from '@shared/components/forms/EpFormContent.vue';
+import EpContentViewer from '@shared/components/EpContentViewer/EpContentViewer.vue';
+import { LiiteDtoWrapper } from '@shared/tyypit';
 import EpAmmatillinenArvioinninKohdealueet from '@/components/EpAmmatillinen/EpAmmatillinenArvioinninKohdealueet.vue';
 import EpAmmattitaitovaatimukset from '@shared/components/EpAmmattitaitovaatimukset/EpAmmattitaitovaatimukset.vue';
 import GeneerinenArviointiTaulukko from '@/components/EpAmmatillinen/GeneerinenArviointiTaulukko.vue';
@@ -144,6 +149,10 @@ const props = defineProps({
   arviointiasteikot: {
     type: Array,
     required: true,
+  },
+  kuvat: {
+    type: Array as () => LiiteDtoWrapper[],
+    default: () => [],
   },
 });
 

@@ -13,7 +13,10 @@
       class="col-span-12 mb-5"
       :show-header="false"
     >
-      <span v-html="$kaanna(tutkinnonosa.kuvaus)" />
+      <ep-content-viewer
+        :value="$kaanna(tutkinnonosa.kuvaus)"
+        :kuvat="kuvat"
+      />
     </ep-form-content>
 
     <ep-form-content
@@ -33,6 +36,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import EpFormContent from '@shared/components/forms/EpFormContent.vue';
+import EpContentViewer from '@shared/components/EpContentViewer/EpContentViewer.vue';
+import { LiiteDtoWrapper } from '@shared/tyypit';
 import EpCollapse from '@shared/components/EpCollapse/EpCollapse.vue';
 import EpAmmatillinenArvioinninKohdealueet from '@/components/EpAmmatillinen/EpAmmatillinenArvioinninKohdealueet.vue';
 import EpAmmatillinenOsaalueet from '@/components/EpAmmatillinen/EpAmmatillinenOsaalueet.vue';
@@ -51,6 +56,10 @@ const props = defineProps({
   perusteenKielet: {
     type: Array,
     required: false,
+  },
+  kuvat: {
+    type: Array as () => LiiteDtoWrapper[],
+    default: () => [],
   },
 });
 
