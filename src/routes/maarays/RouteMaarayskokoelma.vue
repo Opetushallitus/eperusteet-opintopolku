@@ -162,6 +162,7 @@ const filters = ref<{
   tyyppi: string | null;
   tuleva: boolean;
   voimassaolo: boolean;
+  poistettu: boolean;
   maaraysId: number | undefined;
 }>({
   nimi: '',
@@ -173,6 +174,7 @@ const filters = ref<{
   tyyppi: MaaraysDtoTyyppiEnum.PERUSTE,
   tuleva: true,
   voimassaolo: true,
+  poistettu: false,
   maaraysId: undefined,
 });
 const mounted = ref(false);
@@ -184,6 +186,7 @@ const filterToQueryParams = {
   tuleva: 'tuleva',
   voimassaolo: 'voimassaolo',
   poistunut: 'poistunut',
+  poistettu: 'poistettu',
   sivu: 'sivu',
   jarjestys: 'jarjestys',
   maaraysId: 'maaraysId',

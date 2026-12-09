@@ -22,7 +22,14 @@
             <div class="mr-2">
               {{ $t('voimaantulo') }}: {{ $sd(maarays.voimassaoloAlkaa) }}
             </div>
-            <EpVoimassaolo :voimassaolo="maarays as any" />
+            <span
+              v-if="maarays.tila === MaaraysDtoTilaEnum.POISTETTU"
+              class="ml-2"
+            >{{ $t('poistettu') }}</span>
+            <EpVoimassaolo
+              v-else
+              :voimassaolo="maarays as any"
+            />
             <div
               v-if="maarays.diaarinumero"
               class="mx-2 valiviiva"
@@ -244,7 +251,7 @@
 import * as _ from 'lodash';
 import { ref, computed, nextTick, onMounted } from 'vue';
 import { $kaanna, $sd, $t } from '@shared/utils/globals';
-import { Maaraykset, MaarayksetParams, MaaraysDto, MaaraysLiiteDtoTyyppiEnum, baseURL, MaaraysDtoLiittyyTyyppiEnum, Perusteet, PerusteDto, MaaraysKevytDto } from '@shared/api/eperusteet';
+import { Maaraykset, MaarayksetParams, MaaraysDto, MaaraysDtoTilaEnum, MaaraysLiiteDtoTyyppiEnum, baseURL, MaaraysDtoLiittyyTyyppiEnum, Perusteet, PerusteDto, MaaraysKevytDto } from '@shared/api/eperusteet';
 import EpCollapse from '@shared/components/EpCollapse/EpCollapse.vue';
 import EpSpinner from '@shared/components/EpSpinner/EpSpinner.vue';
 import EpVoimassaolo from '@shared/components/EpVoimassaolo/EpVoimassaolo.vue';
