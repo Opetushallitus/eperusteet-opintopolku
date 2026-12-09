@@ -12,12 +12,14 @@
         v-if="tutkinnonosa.tyyppi === 'normaali'"
         :tutkinnonosa="tutkinnonosa"
         :arviointiasteikot="arviointiasteikot"
+        :kuvat="perusteDataStore.kuvat || []"
       />
       <ep-tutkinnonosa-tutke
         v-else
         :tutkinnonosa="tutkinnonosa"
         :arviointiasteikot="arviointiasteikot"
         :perusteen-kielet="perusteenKielet"
+        :kuvat="perusteDataStore.kuvat || []"
       />
 
       <EpOpasKiinnitysLinkki
