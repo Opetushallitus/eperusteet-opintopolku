@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <template v-if="tavoitteet.length > 0 || (koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus)">
+    <template v-if="tavoitteet.length > 0 || perusteenOsa.tavoiteryhmat?.length > 0 || (koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus)">
       <hr>
       <div class="flex flex-wrap">
         <div class="w-full">
@@ -39,16 +39,32 @@
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
           <EpFormGroup :label="$t('opiskelija')">
-            <template v-if="tavoitteet.length > 0">
-              <ul class="mb-0">
+            <ul
+              v-if="tavoitteet.length > 0"
+              class="mb-0"
+            >
+              <li
+                v-for="tavoite in tavoitteet"
+                :key="tavoite.id"
+              >
+                {{ $kaanna(tavoite) }}
+              </li>
+            </ul>
+            <div
+              v-for="(ryhma, index) in perusteenOsa.tavoiteryhmat"
+              :key="ryhma.id ?? index"
+              class="mb-4"
+            >
+              <h4>{{ $kaanna(ryhma.otsikko) }}</h4>
+              <ul>
                 <li
-                  v-for="tavoite in tavoitteet"
-                  :key="tavoite.id"
+                  v-for="(tavoite, tavoiteIndex) in ryhma.tavoitteet"
+                  :key="tavoiteIndex"
                 >
                   {{ $kaanna(tavoite) }}
                 </li>
               </ul>
-            </template>
+            </div>
           </EpFormGroup>
           <EpPaikallinenTarkennus v-if="koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus">
             <ep-content-viewer
