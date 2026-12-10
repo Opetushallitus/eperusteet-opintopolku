@@ -26,7 +26,12 @@ vi.mock('@/stores/PerusteenOsaStore', () => ({
 
 describe('RouteKoulutuksenOsa', () => {
   it('places objective group subtitles below the shared headings', () => {
-    const wrapper = shallowMount(RouteKoulutuksenOsa, { global: globalStubs });
+    const wrapper = shallowMount(RouteKoulutuksenOsa, {
+      global: {
+        ...globalStubs,
+        stubs: { ...globalStubs.stubs, EpKoulutuksenOsaTavoitteet: false, EpHeading: false },
+      },
+    });
     const text = wrapper.text();
     const sections = ['osaamistavoitteet', 'opiskelija', 'Vanha tavoite', 'Ensimmäinen ryhmä', 'Ensimmäinen tavoite', 'Toinen ryhmä', 'Toinen tavoite'];
     expect(text.match(/osaamistavoitteet/g)).toHaveLength(1);

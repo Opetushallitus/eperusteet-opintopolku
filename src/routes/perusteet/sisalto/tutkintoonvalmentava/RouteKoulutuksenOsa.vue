@@ -48,34 +48,15 @@
               {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
             </h3>
             <h4>{{ $t('opiskelija') }}</h4>
-            <ul v-if="perusteenOsa.tavoitteet.length > 0">
-              <li
-                v-for="tavoite in perusteenOsa.tavoitteet"
-                :key="tavoite._id"
-              >
-                {{ $kaanna(tavoite) }}
-              </li>
-            </ul>
-            <div
-              v-for="(ryhma, ryhmaIndex) in perusteenOsa.tavoiteryhmat"
-              :key="ryhma.id ?? ryhmaIndex"
-            >
-              <h5 class="mt-3 mb-4 text-primary">
-                {{ $kaanna(ryhma.otsikko) }}
-              </h5>
-              <ul>
-                <li
-                  v-for="(tavoite, tavoiteIndex) in ryhma.tavoitteet"
-                  :key="tavoite._id ?? tavoiteIndex"
-                >
-                  {{ $kaanna(tavoite) }}
-                </li>
-              </ul>
-            </div>
+            <EpKoulutuksenOsaTavoitteet
+              :tavoitteet="perusteenOsa.tavoitteet"
+              :tavoiteryhmat="perusteenOsa.tavoiteryhmat"
+              :otsikko-taso="5"
+            />
           </div>
         </div>
       </template>
-      <template v-if="perusteenOsa.laajaAlaisenOsaamisenKuvaus && (koulutustyyppi !== Koulutustyyppi.telmavalmentava || hasContent($kaanna(perusteenOsa.laajaAlaisenOsaamisenKuvaus, false, false)))">
+      <template v-if="perusteenOsa.laajaAlaisenOsaamisenKuvaus && (koulutustyyppi !== Koulutustyyppi.telmavalmentava || hasHtmlContent($kaanna(perusteenOsa.laajaAlaisenOsaamisenKuvaus, false, false)))">
         <hr>
         <div class="flex flex-wrap">
           <div class="w-full">
@@ -139,6 +120,8 @@ import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@
 import { useRoute } from 'vue-router';
 import { getCachedPerusteStore } from '@/stores/PerusteCacheStore';
 import { Koulutustyyppi } from '@shared/tyypit';
+import { hasHtmlContent } from '@shared/utils/helpers';
+import EpKoulutuksenOsaTavoitteet from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoitteet.vue';
 
 const route = useRoute();
 
@@ -169,12 +152,6 @@ const numerointi = computed(() => {
   return current.value?.meta?.numerointi;
 });
 const koulutustyyppi = computed(() => perusteDataStore.peruste?.koulutustyyppi);
-
-function hasContent(html?: string) {
-  const element = document.createElement('template');
-  element.innerHTML = html || '';
-  return !!element.content.textContent?.trim() || !!element.content.querySelector('img, table');
-}
 
 </script>
 
