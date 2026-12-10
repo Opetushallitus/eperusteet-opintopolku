@@ -31,7 +31,7 @@ describe('EpToteutussuunnitelmaKoulutuksenOsa', () => {
       ...globalStubs,
       stubs: {
         ...globalStubs.stubs,
-        EpKoulutuksenOsaTavoitteet: false,
+        EpKoulutuksenOsaTavoiteryhmat: false,
         EpHeading: false,
         EpFormGroup: { props: ['label'], template: '<div><span v-if="label">{{ label }}</span><slot name="label" /><slot /></div>' },
       },

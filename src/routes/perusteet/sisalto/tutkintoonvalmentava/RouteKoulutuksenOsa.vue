@@ -48,8 +48,15 @@
               {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
             </h3>
             <h4>{{ $t('opiskelija') }}</h4>
-            <EpKoulutuksenOsaTavoitteet
-              :tavoitteet="perusteenOsa.tavoitteet"
+            <ul v-if="perusteenOsa.tavoitteet.length > 0">
+              <li
+                v-for="tavoite in perusteenOsa.tavoitteet"
+                :key="tavoite._id"
+              >
+                {{ $kaanna(tavoite) }}
+              </li>
+            </ul>
+            <EpKoulutuksenOsaTavoiteryhmat
               :tavoiteryhmat="perusteenOsa.tavoiteryhmat"
               :otsikko-taso="5"
             />
@@ -121,7 +128,7 @@ import { useRoute } from 'vue-router';
 import { getCachedPerusteStore } from '@/stores/PerusteCacheStore';
 import { Koulutustyyppi } from '@shared/tyypit';
 import { hasHtmlContent } from '@shared/utils/helpers';
-import EpKoulutuksenOsaTavoitteet from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoitteet.vue';
+import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
 
 const route = useRoute();
 

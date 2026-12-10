@@ -29,7 +29,7 @@ describe('RouteKoulutuksenOsa', () => {
     const wrapper = shallowMount(RouteKoulutuksenOsa, {
       global: {
         ...globalStubs,
-        stubs: { ...globalStubs.stubs, EpKoulutuksenOsaTavoitteet: false, EpHeading: false },
+        stubs: { ...globalStubs.stubs, EpKoulutuksenOsaTavoiteryhmat: false, EpHeading: false },
       },
     });
     const text = wrapper.text();
