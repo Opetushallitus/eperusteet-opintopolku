@@ -206,7 +206,7 @@ const peruste = computed(() => {
 });
 
 provide('linkkiHandler', linkkiHandler);
-provide('opetussuunnitelma', opetussuunnitelma.value);
+provide('opetussuunnitelma', opetussuunnitelma);
 </script>
 
 <style scoped lang="scss">

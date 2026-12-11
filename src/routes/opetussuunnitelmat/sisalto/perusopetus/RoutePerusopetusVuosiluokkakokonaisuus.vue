@@ -225,7 +225,7 @@ const perusteenVlkByLaoId = computed(() => {
 });
 
 const pohjaNimi = computed(() => {
-  return opetussuunnitelma?.pohja?.nimi;
+  return opetussuunnitelma?.value?.pohja?.nimi;
 });
 </script>
 
