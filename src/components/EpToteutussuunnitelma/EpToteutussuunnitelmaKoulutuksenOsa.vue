@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <template v-if="tavoitteet.length > 0 || (koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus)">
+    <template v-if="tavoitteet.length > 0 || perusteenOsa.tavoiteryhmat?.length > 0 || (koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus)">
       <hr>
       <div class="flex flex-wrap">
         <div class="w-full">
@@ -39,16 +39,18 @@
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
           <EpFormGroup :label="$t('opiskelija')">
-            <template v-if="tavoitteet.length > 0">
-              <ul class="mb-0">
-                <li
-                  v-for="tavoite in tavoitteet"
-                  :key="tavoite.id"
-                >
-                  {{ $kaanna(tavoite) }}
-                </li>
-              </ul>
-            </template>
+            <ul
+              v-if="tavoitteet.length > 0"
+              class="mb-0"
+            >
+              <li
+                v-for="tavoite in tavoitteet"
+                :key="tavoite.id"
+              >
+                {{ $kaanna(tavoite) }}
+              </li>
+            </ul>
+            <EpKoulutuksenOsaTavoiteryhmat :tavoiteryhmat="perusteenOsa.tavoiteryhmat" />
           </EpFormGroup>
           <EpPaikallinenTarkennus v-if="koulutuksenosa.paikallinenTarkennus && koulutuksenosa.paikallinenTarkennus.tavoitteetKuvaus">
             <ep-content-viewer
@@ -201,6 +203,7 @@ import { Kielet } from '@shared/stores/kieli';
 import { getCachedOpetussuunnitelmaStore } from '@/stores/OpetussuunnitelmaCacheStore';
 import EpFormGroup from '@shared/components/forms/EpFormGroup.vue';
 import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@shared/utils/perusteet';
+import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
 
 const props = defineProps({
   sisaltoviite: {

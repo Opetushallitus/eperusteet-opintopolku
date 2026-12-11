@@ -40,19 +40,15 @@
           />
         </div>
       </div>
-      <template v-if="perusteenOsa.tavoitteet.length > 0">
+      <template v-if="perusteenOsa.tavoitteet.length > 0 || perusteenOsa.tavoiteryhmat?.length > 0">
         <hr>
         <div class="flex flex-wrap">
           <div class="w-full">
             <h3 class="mt-3 mb-4">
               {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
             </h3>
-          </div>
-        </div>
-        <div class="flex flex-wrap">
-          <div class="w-full">
             <h4>{{ $t('opiskelija') }}</h4>
-            <ul>
+            <ul v-if="perusteenOsa.tavoitteet.length > 0">
               <li
                 v-for="tavoite in perusteenOsa.tavoitteet"
                 :key="tavoite._id"
@@ -60,10 +56,14 @@
                 {{ $kaanna(tavoite) }}
               </li>
             </ul>
+            <EpKoulutuksenOsaTavoiteryhmat
+              :tavoiteryhmat="perusteenOsa.tavoiteryhmat"
+              :otsikko-taso="5"
+            />
           </div>
         </div>
       </template>
-      <template v-if="perusteenOsa.laajaAlaisenOsaamisenKuvaus">
+      <template v-if="perusteenOsa.laajaAlaisenOsaamisenKuvaus && (koulutustyyppi !== Koulutustyyppi.telmavalmentava || hasHtmlContent($kaanna(perusteenOsa.laajaAlaisenOsaamisenKuvaus, false, false)))">
         <hr>
         <div class="flex flex-wrap">
           <div class="w-full">
@@ -126,6 +126,9 @@ import { $kaanna, $t } from '@shared/utils/globals';
 import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@shared/utils/perusteet';
 import { useRoute } from 'vue-router';
 import { getCachedPerusteStore } from '@/stores/PerusteCacheStore';
+import { Koulutustyyppi } from '@shared/tyypit';
+import { hasHtmlContent } from '@shared/utils/helpers';
+import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
 
 const route = useRoute();
 
