@@ -293,7 +293,7 @@ const pohjanTavoitteet = computed(() => {
 });
 
 const pohjaNimi = computed(() => {
-  return opetussuunnitelma?.pohja?.nimi;
+  return opetussuunnitelma?.value?.pohja?.nimi;
 });
 
 const toggleTavoite = async () => {
