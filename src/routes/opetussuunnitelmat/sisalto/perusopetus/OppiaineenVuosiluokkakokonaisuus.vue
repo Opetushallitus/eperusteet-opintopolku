@@ -319,6 +319,7 @@
 <script setup lang="ts">
 import _ from 'lodash';
 import { computed, inject } from 'vue';
+import type { LiiteDtoWrapper } from '@shared/tyypit';
 import EpPerusteContent from '@shared/components/EpPerusteContent/EpPerusteContent.vue';
 import OppiaineenVuosiluokka from './OppiaineenVuosiluokka.vue';
 import EpContentViewer from '@shared/components/EpContentViewer/EpContentViewer.vue';
@@ -334,7 +335,7 @@ const props = defineProps({
     required: true,
   },
   kuvat: {
-    type: Array,
+    type: Array as () => LiiteDtoWrapper[],
     required: true,
   },
   termit: {
@@ -383,7 +384,7 @@ const vuosiluokat = computed(() => {
 });
 
 const pohjaNimi = computed(() => {
-  return opetussuunnitelma?.pohja?.nimi;
+  return opetussuunnitelma?.value?.pohja?.nimi;
 });
 
 const hasTekstiContent = (object: any, key: string) => {
