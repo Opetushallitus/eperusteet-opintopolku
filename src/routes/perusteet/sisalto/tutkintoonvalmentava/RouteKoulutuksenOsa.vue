@@ -47,7 +47,9 @@
             <h3 class="mt-3 mb-4">
               {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
             </h3>
-            <h4>{{ $t('opiskelija') }}</h4>
+            <h4 v-if="perusteenOsa.tavoitteet.length > 0 && !perusteenOsa.tavoiteryhmat?.length">
+              {{ $t('opiskelija') }}
+            </h4>
             <ul v-if="perusteenOsa.tavoitteet.length > 0">
               <li
                 v-for="tavoite in perusteenOsa.tavoitteet"
