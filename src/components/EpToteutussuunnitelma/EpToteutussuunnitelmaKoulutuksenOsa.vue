@@ -38,7 +38,7 @@
           <h3 class="mb-4">
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
-          <EpFormGroup :label="$t('opiskelija')">
+          <EpFormGroup :label="tavoitteet.length > 0 && !perusteenOsa.tavoiteryhmat?.length ? $t('opiskelija') : undefined">
             <ul
               v-if="tavoitteet.length > 0"
               class="mb-0"
