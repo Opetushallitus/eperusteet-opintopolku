@@ -1,10 +1,13 @@
 import { shallowMount } from '@vue/test-utils';
 import { vi } from 'vitest';
 import { globalStubs } from '@shared/utils/__tests__/stubs';
+import { Koulutustyyppi } from '@shared/tyypit';
+import EpFormContent from '@shared/components/forms/EpFormContent.vue';
 import RouteKoulutuksenOsa from './RouteKoulutuksenOsa.vue';
 
 const perusteenOsanTestidata = {
   nimi: { fi: 'Koulutuksen osa' },
+  koulutusOsanKoulutustyyppi: undefined as string | undefined,
   tavoitteet: [] as Array<{ fi: string }>,
   tavoiteryhmat: [
     { otsikko: { fi: 'Ensimmäinen ryhmä' }, tavoitteet: [{ fi: 'Ensimmäinen tavoite' }] },
@@ -12,13 +15,14 @@ const perusteenOsanTestidata = {
   ],
 };
 let perusteenOsa = { ...perusteenOsanTestidata };
+let koulutustyyppi = Koulutustyyppi.telmavalmentava;
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ params: { koulutuksenosaId: '1' } }),
 }));
 
 vi.mock('@/stores/PerusteCacheStore', () => ({
-  getCachedPerusteStore: () => ({ peruste: { koulutustyyppi: 'koulutustyyppi_32' }, kuvat: [] }),
+  getCachedPerusteStore: () => ({ peruste: { koulutustyyppi }, kuvat: [] }),
 }));
 
 vi.mock('@/stores/PerusteenOsaStore', () => ({
@@ -28,13 +32,26 @@ vi.mock('@/stores/PerusteenOsaStore', () => ({
 describe('RouteKoulutuksenOsa', () => {
   beforeEach(() => {
     perusteenOsa = { ...perusteenOsanTestidata };
+    koulutustyyppi = Koulutustyyppi.telmavalmentava;
   });
 
   const render = () => shallowMount(RouteKoulutuksenOsa, {
     global: {
       ...globalStubs,
-      stubs: { ...globalStubs.stubs, EpKoulutuksenOsaTavoiteryhmat: false, EpHeading: false },
+      stubs: { ...globalStubs.stubs, EpFormContent: false, EpKoulutuksenOsaTavoiteryhmat: false, EpHeading: false },
     },
+  });
+
+  it('shows the basic education type on a TUVA curriculum', () => {
+    koulutustyyppi = Koulutustyyppi.tutkintoonvalmentava;
+    perusteenOsa.koulutusOsanKoulutustyyppi = 'perusopetus';
+    const kentta = render().findAllComponents(EpFormContent).find(osa => osa.props('name') === 'koulutustyyppi');
+    expect(kentta?.text()).toContain('perusopetus');
+  });
+
+  it.each(['telma', undefined])('hides the education type field for %s', tyyppi => {
+    perusteenOsa.koulutusOsanKoulutustyyppi = tyyppi;
+    expect(render().findAllComponents(EpFormContent).some(osa => osa.props('name') === 'koulutustyyppi')).toBe(false);
   });
 
   it('places objective groups below the objectives heading without the student heading', () => {
