@@ -45,13 +45,15 @@ describe('RouteKoulutuksenOsa', () => {
   it('shows the basic education type on a TUVA curriculum', () => {
     koulutustyyppi = Koulutustyyppi.tutkintoonvalmentava;
     perusteenOsa.koulutusOsanKoulutustyyppi = 'perusopetus';
-    const kentta = render().findAllComponents(EpFormContent).find(osa => osa.props('name') === 'koulutustyyppi');
+    const kentta = render().findAllComponents(EpFormContent)
+      .find(osa => osa.props('name') === 'koulutustyyppi');
     expect(kentta?.text()).toContain('perusopetus');
   });
 
   it.each(['telma', undefined])('hides the education type field for %s', tyyppi => {
     perusteenOsa.koulutusOsanKoulutustyyppi = tyyppi;
-    expect(render().findAllComponents(EpFormContent).some(osa => osa.props('name') === 'koulutustyyppi')).toBe(false);
+    expect(render().findAllComponents(EpFormContent)
+      .some(osa => osa.props('name') === 'koulutustyyppi')).toBe(false);
   });
 
   it('places objective groups below the objectives heading without the student heading', () => {
