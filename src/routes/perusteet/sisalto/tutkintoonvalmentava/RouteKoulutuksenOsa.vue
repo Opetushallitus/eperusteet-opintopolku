@@ -27,6 +27,13 @@
           </ep-form-content>
         </div>
       </div>
+      <ep-form-content
+        v-if="osanKoulutustyyppi && osanKoulutustyyppi !== 'telma'"
+        name="koulutustyyppi"
+        header-type="h4"
+      >
+        <span>{{ $t(osanKoulutustyyppi) }}</span>
+      </ep-form-content>
       <div
         v-if="perusteenOsa.kuvaus"
         class="flex flex-wrap"
@@ -47,7 +54,9 @@
             <h3 class="mt-3 mb-4">
               {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
             </h3>
-            <h4>{{ $t('opiskelija') }}</h4>
+            <h4 v-if="perusteenOsa.tavoitteet.length > 0 && !perusteenOsa.tavoiteryhmat?.length">
+              {{ $t('opiskelija') }}
+            </h4>
             <ul v-if="perusteenOsa.tavoitteet.length > 0">
               <li
                 v-for="tavoite in perusteenOsa.tavoitteet"
@@ -126,6 +135,7 @@ import { $kaanna, $t } from '@shared/utils/globals';
 import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@shared/utils/perusteet';
 import { useRoute } from 'vue-router';
 import { getCachedPerusteStore } from '@/stores/PerusteCacheStore';
+import type { KoulutuksenOsaDto } from '@shared/api/eperusteet';
 import { Koulutustyyppi } from '@shared/tyypit';
 import { hasHtmlContent } from '@shared/utils/helpers';
 import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
@@ -159,6 +169,7 @@ const numerointi = computed(() => {
   return current.value?.meta?.numerointi;
 });
 const koulutustyyppi = computed(() => perusteDataStore.peruste?.koulutustyyppi);
+const osanKoulutustyyppi = computed(() => _.toLower((perusteenOsa.value as KoulutuksenOsaDto | null)?.koulutusOsanKoulutustyyppi));
 
 </script>
 
